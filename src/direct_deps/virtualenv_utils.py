@@ -74,8 +74,14 @@ def get_site_packages(venv: str | None) -> list[str]:
         logger.warning("No virtual environment found. Using system site-packages.")
         return site.getsitepackages()
 
-    directory = os.path.join(venv, "lib", "*", "site-packages")
-    site_packages = [x for x in glob.iglob(directory) if os.path.isdir(x)]
+    # Windows has one folder, without the Python version in its path.
+    patterns = (("lib", "*", "site-packages"), ("Lib", "site-packages"))
+    site_packages = [
+        x
+        for pattern in patterns
+        for x in glob.iglob(os.path.join(venv, *pattern))
+        if os.path.isdir(x)
+    ]
     if not site_packages:
         logger.warning(
             "No site-packages found in virtual environment '%s'. "
