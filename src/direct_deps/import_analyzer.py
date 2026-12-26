@@ -6,6 +6,7 @@ import logging
 import sys
 from functools import lru_cache
 from typing import TYPE_CHECKING
+from typing import cast
 
 if TYPE_CHECKING:
     from collections.abc import Generator
@@ -55,7 +56,7 @@ def get_imports_from_ast(tree: ast.AST) -> Generator[str]:
         if isinstance(node, ast.Import):
             for alias in node.names:
                 yield alias.name
-        elif isinstance(node, ast.ImportFrom) and node.module:
+        elif isinstance(node, ast.ImportFrom) and node.module is not None:
             yield node.module
 
 
@@ -66,7 +67,7 @@ def parse_file_to_ast(filename: str) -> Generator[ast.AST]:
     if filename.endswith(".py"):
         yield from parse_python_content(text, filename=filename)
     elif filename.endswith(".ipynb"):
-        notebook: JupyterNotebook = json.loads(text)
+        notebook = cast("JupyterNotebook", json.loads(text))
         yield from parse_notebook_content(notebook, filename=filename)
     else:
         try:

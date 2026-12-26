@@ -2,27 +2,17 @@
 
 [![PyPI - Version](https://img.shields.io/pypi/v/direct-deps.svg)](https://pypi.org/project/direct-deps)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/direct-deps.svg)](https://pypi.org/project/direct-deps)
-[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/FlavioAmurrioCS/direct-deps/main.svg)](https://results.pre-commit.ci/latest/github/FlavioAmurrioCS/direct-deps/main)
-
------
-
-## Table of Contents
-
-- [direct-deps](#direct-deps)
-  - [Table of Contents](#table-of-contents)
-  - [Introduction](#introduction)
-  - [Installation](#installation)
-  - [Usage](#usage)
-    - [`check` (primary)](#check-primary)
-    - [`extract-imports`](#extract-imports)
-    - [`find-package`](#find-package)
-  - [Limitations](#limitations)
-  - [License](#license)
 
 ## Introduction
-A utility to analyze a Python project and its virtual environment to identify direct dependencies. Helps you keep your dependency list lean and accurate.
+
+A utility that analyzes a Python project and its virtual environment to list its
+direct dependencies, so you can compare them with the ones you declare.
+
+It needs Python 3.11 or newer. Version 0.0.5 is the last one that runs on
+Python 3.10.
 
 The tool automatically detects common virtual environment setups including:
+
 - Current activated virtual environment (`$VIRTUAL_ENV`)
 - Local `.venv` or `venv` directories
 - Hatch environments
@@ -30,7 +20,7 @@ The tool automatically detects common virtual environment setups including:
 
 ## Installation
 
-Installation is optional! You can run `direct-deps` without installing it using `uvx` or `pipx run`.
+Installation is optional. `uvx` and `pipx run` run `direct-deps` without it.
 
 ```console
 # Optional: Install globally
@@ -42,14 +32,15 @@ uv tool install direct-deps
 
 ## Usage
 
-`direct-deps` exposes three subcommands — `check`, `extract-imports`, and `find-package`.
-The recommended way to run any of them is without installation via `uvx` or `pipx run`.
-Every command accepts one or more **files or directories** (directories are scanned
-recursively).
+`direct-deps` has three subcommands: `check`, `extract-imports` and
+`find-package`. `uvx` and `pipx run` are the recommended ways to run them.
+Each of the first two takes one or more files or directories, and scans
+directories recursively.
 
 ### `check` (primary)
-The main command: it lists your project's direct dependencies. Run it directly without
-installation — the tool will automatically detect your project's virtual environment:
+
+Lists your project's direct dependencies. It finds the project's virtual
+environment by itself:
 
 ```bash
 # Using uvx (uv's tool runner)
@@ -101,7 +92,8 @@ dependencies = [
   "typer",
 ]
 
-# And my [project.optional-dependencies.dev] would be (notice that since typer is a main dependency, there is no need to list it here):
+# And my [project.optional-dependencies.dev] would be this. typer is already a
+# main dependency, so it isn't listed again:
 [project.optional-dependencies]
 dev = [
   "pytest",
@@ -111,10 +103,11 @@ dev = [
 ```
 
 ### `extract-imports`
-Lists every unique top-level import found in the given files or directories. This is the
-raw input that `check` resolves against your environment, so it's useful for debugging what
-the tool actually detected. Standard-library modules are excluded by default (pass
-`--include-builtin` to include them, and `--include-jupyter` to scan notebooks).
+
+Lists every unique top-level import in files or directories. `check` looks these
+up in your environment. Run it when a package is missing from the `check`
+output. It leaves out standard-library modules unless you pass
+`--include-builtin`, and scans notebooks with `--include-jupyter`.
 
 ```bash
 $ uvx direct-deps extract-imports src
@@ -126,9 +119,10 @@ typer
 ```
 
 ### `find-package`
-Resolves one or more import/module names to the distribution (package) names that provide
-them, using your environment's metadata. Handy when an import name differs from its PyPI
-package name (e.g. `yaml` is provided by `PyYAML`).
+
+Prints the packages that provide one or more import names, from your
+environment's metadata. Use it when the two names differ, as with `PyYAML`, which
+provides `yaml`.
 
 ```bash
 $ uvx direct-deps find-package yaml requests
@@ -137,9 +131,11 @@ requests
 ```
 
 ## Limitations
-This tool relies on being able to look at the `import <package>` and `from <package> import ...` as
-well as use your virtualenv to find the appropriate package name. This means that anything
-not imported directly will not appear in the list such as plugins (pytest-cov) and static analysis tools (ruff, pre-commit).
+
+`direct-deps` reads `import <package>` and `from <package> import ...`
+statements, and finds the package names in your virtual environment. It doesn't
+list packages that your code never imports, such as plugins (`pytest-cov`) and
+command-line tools (`ruff`, `pre-commit`).
 
 ## License
 
