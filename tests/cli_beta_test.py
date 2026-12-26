@@ -59,6 +59,25 @@ def test_find_package_resolves_import_names(
     assert capsys.readouterr().out == "PyYAML\nrequests\n"
 
 
+@pytest.mark.parametrize("command", ["check", "find-package"])
+def test_finds_single_file_package_without_top_level_txt(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], command: str
+) -> None:
+    venv = tmp_path / "venv"
+    dist_info = venv / "lib" / "python" / "site-packages" / "typing_extensions-1.0.dist-info"
+    dist_info.mkdir(parents=True)
+    (dist_info / "METADATA").write_text("Name: typing-extensions\n", encoding="utf-8")
+    (dist_info / "RECORD").write_text("typing_extensions.py,sha256=aa,1\n", encoding="utf-8")
+    module = tmp_path / "app.py"
+    module.write_text("import typing_extensions\n", encoding="utf-8")
+    target = str(module) if command == "check" else "typing_extensions"
+
+    rc = main([command, target, "--venv", str(venv)])
+
+    assert rc == RC_OK
+    assert capsys.readouterr().out == "typing-extensions\n"
+
+
 def test_extract_imports_filters_stdlib_by_default(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
