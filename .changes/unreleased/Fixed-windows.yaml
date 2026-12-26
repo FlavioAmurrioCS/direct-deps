@@ -1,6 +1,0 @@
----
-kind: Fixed
-body: >-
-  `direct-deps` finds the packages in a virtual environment on Windows. It also
-  reads source files and package metadata as UTF-8 on every system.
-time: 2026-12-26T02:00:00.000000Z

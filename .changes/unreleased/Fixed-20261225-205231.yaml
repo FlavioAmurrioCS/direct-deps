@@ -1,4 +1,0 @@
----
-kind: Fixed
-body: "`check` and `find-package` find packages that are a single `.py` file, such as `typing-extensions`."
-time: 2026-12-25T20:52:31.082717-05:00
