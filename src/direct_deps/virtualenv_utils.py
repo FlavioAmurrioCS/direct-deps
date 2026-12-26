@@ -12,14 +12,14 @@ logger = logging.getLogger("direct-deps")
 
 def current_virtual_environment() -> str | None:
     venv = os.environ.get("VIRTUAL_ENV")
-    if venv and os.path.isdir(venv):
+    if bool(venv) and os.path.isdir(venv):
         logger.info("Using virtualenv from VIRTUAL_ENV: %s", venv)
         return venv
     return None
 
 
 def get_hatch_env() -> str | None:
-    if os.path.isfile("pyproject.toml") and shutil.which("hatch"):
+    if os.path.isfile("pyproject.toml") and shutil.which("hatch") is not None:
         result = subprocess.run(
             ("hatch", "env", "find", "hatch-test"),  # noqa: RUF100, S603, S607
             capture_output=True,
@@ -35,7 +35,7 @@ def get_hatch_env() -> str | None:
 
 
 def get_pipenv_virtualenv() -> str | None:
-    if os.path.isfile("Pipfile") and shutil.which("pipenv"):
+    if os.path.isfile("Pipfile") and shutil.which("pipenv") is not None:
         result = subprocess.run(("pipenv", "--venv"), capture_output=True, text=True, check=False)  # noqa: RUF100, S603, S607
         if result.returncode == 0:
             logger.info("Using Pipenv virtual environment: %s", result.stdout.strip())
@@ -65,12 +65,12 @@ def find() -> str | None:
 
 
 def get_site_packages(venv: str | None) -> list[str]:
-    if venv and not os.path.isdir(venv):
+    if bool(venv) and not os.path.isdir(venv):
         msg = f"Virtual environment directory '{venv}' does not exist or is not a directory."
         raise ValueError(msg)
 
     venv = venv or find()
-    if not venv:
+    if not bool(venv):
         logger.warning("No virtual environment found. Using system site-packages.")
         return site.getsitepackages()
 

@@ -12,10 +12,9 @@ from direct_deps.virtualenv_utils import get_site_packages
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
+    from typing import Any
+    from typing import Protocol
     from typing import TypeAlias
-
-    from typing_extensions import Any
-    from typing_extensions import Protocol
 
     from direct_deps.distribution_metadata import DistributionMetadata
 

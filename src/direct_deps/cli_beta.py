@@ -5,6 +5,7 @@ import logging
 from textwrap import dedent
 from typing import TYPE_CHECKING
 from typing import NamedTuple
+from typing import cast
 
 from direct_deps.distribution_metadata import get_dependency_lookup_table
 from direct_deps.import_analyzer import extract_top_level_imports_from_files
@@ -12,7 +13,7 @@ from direct_deps.project_utils import get_python_files
 from direct_deps.virtualenv_utils import get_site_packages
 
 if TYPE_CHECKING:
-    from typing_extensions import Protocol
+    from typing import Protocol
 
     from direct_deps.distribution_metadata import DistributionMetadata
 
@@ -235,8 +236,8 @@ def main(argv: list[str] | tuple[str, ...] | None = None) -> int:
         cmd_parser = subparsers.add_parser(cmd_name, help=cmd.__doc__ or None)
         cmd.arg_parser(cmd_parser)
     args = parser.parse_args(argv)
-    command: str | None = args.command
-    verbose: int = args.verbose
+    command = cast("str | None", args.command)
+    verbose = cast("int", args.verbose)
     if command is None:
         # NOTE: You can also set a default command here if desired
         parser.print_help()

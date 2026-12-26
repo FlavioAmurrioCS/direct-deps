@@ -1,0 +1,14 @@
+# Changes here will be overwritten by Copier. Run `copier update` instead of editing.
+_commit: v0.7.0
+_src_path: gh:FlavioAmurrioCS/copier-python
+author_email: 25621374+FlavioAmurrioCS@users.noreply.github.com
+author_name: Flavio Amurrio
+copyright_year: '2025'
+description: A utility to analyze a Python project and its virtual environment to
+    identify unused direct dependencies. Helps you keep your dependency list lean
+    and accurate.
+github_owner: FlavioAmurrioCS
+min_python: '3.11'
+module_name: direct_deps
+project_name: direct-deps
+project_type: cli
