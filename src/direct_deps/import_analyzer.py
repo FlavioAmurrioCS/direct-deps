@@ -62,7 +62,7 @@ def get_imports_from_ast(tree: ast.AST) -> Generator[str]:
 
 def parse_file_to_ast(filename: str) -> Generator[ast.AST]:
     """Convert a file (Python or Jupyter notebook) to AST nodes."""
-    with open(filename) as f:
+    with open(filename, encoding="utf-8") as f:
         text = f.read()
     if filename.endswith(".py"):
         yield from parse_python_content(text, filename=filename)

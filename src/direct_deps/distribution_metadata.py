@@ -15,7 +15,7 @@ class DistributionMetadata(NamedTuple):
         record_file = os.path.join(dist_info_dir, "RECORD")
         metadata_file = os.path.join(dist_info_dir, "METADATA")
 
-        with open(metadata_file) as f:
+        with open(metadata_file, encoding="utf-8") as f:
             for line in f:
                 if line.startswith("Name: "):
                     name = line.split(": ")[1].strip()
@@ -25,14 +25,15 @@ class DistributionMetadata(NamedTuple):
                 raise ValueError(msg)
 
         top_level: set[str] = set()
-        with open(record_file) as f:
+        with open(record_file, encoding="utf-8") as f:
             for line in f:
                 file = line.split(",")[0]
                 if file.endswith(".py"):
-                    top_level.add(file.split(os.sep)[0])
+                    # Installers on Windows can write either separator.
+                    top_level.add(file.replace("\\", "/").split("/")[0])
 
         if os.path.exists(top_level_file):
-            with open(top_level_file) as f:
+            with open(top_level_file, encoding="utf-8") as f:
                 top_level.update(x.strip() for x in f)
 
         return cls(name, list(top_level))
