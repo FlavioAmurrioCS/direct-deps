@@ -1,5 +1,0 @@
----
-kind: Changed
-body: >-
-  `direct-deps` now requires Python 3.11 or newer. Users on Python 3.10 can stay on v0.0.5.
-time: 2026-12-26T01:40:00.000000Z
