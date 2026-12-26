@@ -30,7 +30,9 @@ class DistributionMetadata(NamedTuple):
                 file = line.split(",")[0]
                 if file.endswith(".py"):
                     # Installers on Windows can write either separator.
-                    top_level.add(file.replace("\\", "/").split("/")[0])
+                    first, *rest = file.replace("\\", "/").split("/")
+                    # A package can be a single file at the top level.
+                    top_level.add(first if rest else first.removesuffix(".py"))
 
         if os.path.exists(top_level_file):
             with open(top_level_file, encoding="utf-8") as f:
