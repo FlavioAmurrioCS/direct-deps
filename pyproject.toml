@@ -10,6 +10,7 @@ version = "0.1.1"
 description = "A utility to analyze a Python project and its virtual environment to identify unused direct dependencies. Helps you keep your dependency list lean and accurate."
 readme = "README.md"
 requires-python = ">=3.11"
+license-files = ["LICENSE"]
 license = "MIT"
 keywords = []
 authors = [{ name = "Flavio Amurrio", email = "25621374+FlavioAmurrioCS@users.noreply.github.com" }]
