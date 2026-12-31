@@ -1,5 +1,6 @@
 # direct-deps
 
+[![Tests](https://github.com/FlavioAmurrioCS/direct-deps/actions/workflows/main.yaml/badge.svg?branch=main)](https://github.com/FlavioAmurrioCS/direct-deps/actions/workflows/main.yaml?query=branch%3Amain)
 [![PyPI - Version](https://img.shields.io/pypi/v/direct-deps.svg)](https://pypi.org/project/direct-deps)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/direct-deps.svg)](https://pypi.org/project/direct-deps)
 
